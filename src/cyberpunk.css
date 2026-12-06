@@ -2781,3 +2781,58 @@ html.cp-reveal-on .sk-terminal.cp-in .sk-baris {
   .ft-sosial a,
   .ft-bawah a { transition: none; }
 }
+
+/* ===== 39. ARTIKEL TERBIT: PROJECT 01 + JOURNEY =====
+   Skripsi terbit di Scientific Journal of Informatics 13(4), 2026, hlm. 915-936
+   (SINTA 2 menurut halaman jurnalnya), DOI 10.15294/sji.v13i4.65833. Baris
+   .pf-terbit di bawah judul project 01 seperti baris "venue" makalah; lencananya
+   berbentuk sama dengan .jr-tag (sudut terpotong) supaya serumpun. Tombol "Paper"
+   memakai .pf-tombol (blok 33) dan menaut ke DOI, bukan ke URL jurnal, karena DOI
+   permanen. Tautan di .jr-teks dibuat cyan bergaris bawah agar terbaca sebagai
+   tautan di tengah kalimat. */
+.pf-terbit {
+  margin: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .75rem;
+  line-height: 1.6;
+  color: rgba(236, 236, 237, .72);
+}
+
+.pf-terbit span {
+  display: inline-block;
+  margin-right: .5rem;
+  padding: 1px 8px;
+  font-size: .625rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+  color: var(--cp-black);
+  background: var(--cp-yellow);
+  clip-path: polygon(
+    0 0, calc(100% - 5px) 0, 100% 5px,
+    100% 100%, 5px 100%, 0 calc(100% - 5px));
+}
+
+.pf-terbit cite { font-style: normal; color: var(--cp-cyan); }
+
+.jr-teks a {
+  color: var(--cp-cyan);
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 240, 255, .4);
+  text-underline-offset: 3px;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+
+.jr-teks a:focus-visible {
+  outline: 2px solid var(--cp-yellow);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .jr-teks a:hover { color: var(--cp-yellow); text-decoration-color: currentColor; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jr-teks a { transition: none; }
+}
