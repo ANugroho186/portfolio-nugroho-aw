@@ -213,6 +213,20 @@ document.addEventListener('click', function (e) {
 // ============================================================
 var DAFTAR_SERTIFIKAT = [
     {
+        berkas: 'google-data-ask-2026',
+        judul: 'Ask Questions to Make Data-Driven Decisions',
+        penerbit: 'Google - Coursera',
+        tanggal: '2026-09-17',
+        kategori: 'Kursus'
+    },
+    {
+        berkas: 'google-data-foundations-2026',
+        judul: 'Foundations: Data, Data, Everywhere',
+        penerbit: 'Google - Coursera',
+        tanggal: '2026-09-10',
+        kategori: 'Kursus'
+    },
+    {
         berkas: 'hackerrank-swe-2026',
         judul: 'Software Engineer',
         penerbit: 'HackerRank',
