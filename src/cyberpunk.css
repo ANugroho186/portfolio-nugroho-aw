@@ -1002,8 +1002,6 @@ html.js-cert .cert-bar {
   color: rgba(0, 240, 255, .82);
 }
 
-.jr-waktu i { font-style: normal; color: rgba(236, 236, 237, .55); }
-
 .jr-judul {
   font-family: 'JetBrains Mono', monospace;
   font-size: 1.1rem;
@@ -1011,6 +1009,9 @@ html.js-cert .cert-bar {
   color: #ececed;
   margin-bottom: 2px;
 }
+
+/* nama jurusan turun baris utuh, tidak menyisakan "Engineering" sendirian */
+.jr-judul span { display: inline-block; }
 
 .jr-org {
   font-size: .95rem;

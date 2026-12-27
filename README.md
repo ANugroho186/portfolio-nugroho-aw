@@ -1,7 +1,7 @@
 # Nugroho Agung Wibisono — Portfolio
 
-Personal portfolio of Nugroho Agung Wibisono, a final-year Informatics Engineering
-student at Universitas Mercu Buana. A single static page with a Cyberpunk 2077–inspired
+Personal portfolio of Nugroho Agung Wibisono, an Informatics Engineering
+graduate of Universitas Mercu Buana. A single static page with a Cyberpunk 2077–inspired
 look, built without a framework.
 
 **Live:** https://anugroho186.github.io/portfolio-nugroho-aw/
