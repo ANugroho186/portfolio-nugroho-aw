@@ -2212,6 +2212,8 @@ html.cp-boot-keluar .cp-boot::after {
 /* Di HP: kedua tombol berbagi satu baris kalau muat (390px), atau masing-masing
    selebar penuh (320px) - bukan dua tombol beda lebar menumpuk rata kiri. */
 @media (max-width: 480px) {
+  .hero-aksi > .cv { flex: 1 1 auto; }
+
   .hero-aksi > a {
     flex: 1 1 auto;
     justify-content: center;
@@ -2572,7 +2574,6 @@ html.cp-reveal-on .sk-terminal.cp-in .sk-baris {
   display: inline-flex;
   align-items: center;
   gap: .6rem;
-  margin-top: 1.25rem;
   padding: .6rem 1rem;
   font-family: 'JetBrains Mono', monospace;
   font-size: .8rem;
@@ -2744,7 +2745,8 @@ html.cp-reveal-on .sk-terminal.cp-in .sk-baris {
 .ft-bawah a:hover,
 .ft-bawah a:focus-visible { color: var(--cp-yellow); }
 
-.ft a:focus-visible {
+.ft a:focus-visible,
+.ft-cv:focus-visible {
   outline: 2px solid var(--cp-yellow);
   outline-offset: 3px;
 }
@@ -2836,4 +2838,146 @@ html.cp-reveal-on .sk-terminal.cp-in .sk-baris {
 
 @media (prefers-reduced-motion: reduce) {
   .jr-teks a { transition: none; }
+}
+
+/* ===== 40. TOMBOL CV: PILIHAN BAHASA (ID / EN) =====
+   Satu tombol "Download CV" yang terbelah di tempat jadi dua bagian, ID dan EN,
+   lalu utuh lagi setelah salah satunya ditekan. Sengaja bukan dropdown: panel
+   melayang menutupi isi di bawahnya, dan untuk dua pilihan sependek ini
+   berlebihan. Tombol dan pilihannya menempati sel grid yang sama, jadi
+   ukurannya tetap dan tidak ada isi yang bergeser saat dibuka.
+   Keadaan dasar (tanpa JS) = terbuka: kedua tautannya langsung terlihat, dengan
+   awalan "CV" supaya jelas. Kelas js-cv di <html> dipasang src/js/script.js;
+   baru sejak itu tombolnya yang tampil dan .is-buka yang membukanya. */
+.cv { display: inline-grid; }
+
+.cv > * { grid-area: 1 / 1; }
+
+.cv-tombol {
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  visibility: hidden;
+}
+
+.cv-pilihan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cv-pilihan a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color .2s ease, background-color .2s ease;
+}
+
+html:not(.js-cv) .cv-pilihan a::before { content: 'CV'; }
+
+html.js-cv .cv:not(.is-buka) > .cv-tombol { visibility: visible; }
+html.js-cv .cv:not(.is-buka) > .cv-pilihan { visibility: hidden; }
+
+.cv-ikon {
+  flex: none;
+  width: .75rem;
+  height: .75rem;
+}
+
+/* Fokus keyboard digambar ke dalam: ke luar akan menimpa belahan sebelahnya. */
+.cv .cv-pilihan a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+
+/* Hero: warna dan garis gelap kiri yang sama dengan .hero-unduh (blok 34) */
+.cv--hero .cv-pilihan { gap: 3px; }
+
+.cv--hero .cv-pilihan a {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #23232b;
+  background: #06cfce;
+}
+
+.cv--hero .cv-pilihan a:first-child { box-shadow: inset 4px 0 0 rgba(11, 11, 16, .45); }
+
+/* About: kapsul bergaris seperti tombol aslinya, dibelah garis tengah */
+.cv--about .cv-pilihan a {
+  font-weight: 600;
+  color: #06cfce;
+  border: 1px solid #06cfce;
+}
+
+.cv--about .cv-pilihan a:first-child {
+  border-right-width: 0;
+  border-radius: 9999px 0 0 9999px;
+}
+
+.cv--about .cv-pilihan a:last-child { border-radius: 0 9999px 9999px 0; }
+
+/* Footer: kotak bergaris seperti .ft-cv (blok 38) */
+.cv--footer { margin-top: 1.25rem; }
+
+.cv--footer .cv-pilihan a {
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--cp-cyan);
+  background: rgba(0, 240, 255, .06);
+  border: 1px solid rgba(0, 240, 255, .55);
+}
+
+.cv--footer .cv-pilihan a:first-child { border-right-width: 0; }
+
+.cv--hero .cv-pilihan a:focus-visible,
+.cv--hero .cv-pilihan a:active,
+.cv--footer .cv-pilihan a:focus-visible,
+.cv--footer .cv-pilihan a:active {
+  color: var(--cp-black);
+  background: var(--cp-yellow);
+}
+
+.cv--about .cv-pilihan a:focus-visible,
+.cv--about .cv-pilihan a:active {
+  color: var(--cp-yellow);
+  background: #241a44;
+}
+
+@media (hover: hover) {
+  .cv--hero .cv-pilihan a:hover,
+  .cv--footer .cv-pilihan a:hover {
+    color: var(--cp-black);
+    background: var(--cp-yellow);
+  }
+
+  .cv--about .cv-pilihan a:hover {
+    color: var(--cp-yellow);
+    background: #241a44;
+  }
+}
+
+/* Di bawah 1024px baris ikon About sempit: tombolnya cukup bertulisan "CV", dan
+   tanpa JS awalan "CV" tidak muat (kalimat di atasnya sudah menyebut CV). */
+@media (max-width: 1023.98px) {
+  .cv-panjang { display: none; }
+
+  html:not(.js-cv) .cv--about .cv-pilihan a::before { content: none; }
+}
+
+/* Kedua belahan mulai saling menempel lalu memisah ke tempatnya */
+@media (prefers-reduced-motion: no-preference) {
+  html.js-cv .cv.is-buka .cv-pilihan a { animation: cv-belah .2s ease-out both; }
+
+  .cv-pilihan a:first-child { --cv-geser: 6px; }
+  .cv-pilihan a:last-child { --cv-geser: -6px; }
+}
+
+@keyframes cv-belah {
+  from { transform: translateX(var(--cv-geser)); }
+  to { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-pilihan a { transition: none; }
 }

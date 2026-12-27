@@ -173,15 +173,21 @@
                     <h2 class="font-medium text-white text-lg mb-5 lg:text-2xl">Software Engineer
                         <span class="text-youngred font-semibold">| Backend Developer</span></h2>
                     <p class="hero-bukti"><span class="hero-tanda cp-flicker" aria-hidden="true">&gt;</span> I turn requirements into working systems &mdash; my thesis on shift scheduling is now a <b>published journal paper</b>.</p>
-                    <!-- Dua tombol: utama ke Portfolio, kedua mengunduh CV (tautan sama dengan di About). Gaya tombol kedua di blok 34 src/cyberpunk.css. -->
+                    <!-- Dua tombol: utama ke Portfolio, kedua mengunduh CV. Tombol CV terbelah jadi pilihan ID / EN saat ditekan (blok 40 src/cyberpunk.css + blok TOMBOL CV di src/js/script.js); tautan yang sama ada di About dan footer. -->
                     <div class="hero-aksi">
                         <a href="#portfolio" class="text-base font-semibold text-darkblack bg-youngcyan
                         py-3 px-8 cp-btn" style="font-family: JetBrains Mono, serif;">
                         View projects</a>
-                        <a href="https://drive.usercontent.google.com/download?id=1pUqM9W9sWRXE8bm5-gpSwaw48pmh5aP7&export=download" class="hero-unduh">
-                            Download CV
-                            <svg class="hero-unduh__ikon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v7M2.75 5.5 6 8.75 9.25 5.5M2 10.75h8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-                        </a>
+                        <div class="cv cv--hero">
+                            <button type="button" class="cv-tombol hero-unduh" aria-expanded="false" aria-controls="cv-hero">
+                                Download CV
+                                <svg class="hero-unduh__ikon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v7M2.75 5.5 6 8.75 9.25 5.5M2 10.75h8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                            </button>
+                            <div id="cv-hero" class="cv-pilihan" role="group" aria-label="CV language">
+                                <a href="https://drive.usercontent.google.com/download?id=1tINhiaq90hYQQXSk12kiUhOdkbx0ot8v&export=download" hreflang="id" aria-label="ID - Download CV in Indonesian">ID<svg class="cv-ikon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v7M2.75 5.5 6 8.75 9.25 5.5M2 10.75h8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+                                <a href="https://drive.usercontent.google.com/download?id=1UYLeMVqT6JqiHbuIa3hIAj0L33m6HG80&export=download" hreflang="en" aria-label="EN - Download CV in English">EN<svg class="cv-ikon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v7M2.75 5.5 6 8.75 9.25 5.5M2 10.75h8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="w-full self-end px-4 lg:w-1/2">
@@ -306,12 +312,15 @@
                             </svg>
                         </a>
                         <div class="flex items-center">
-                            <a href="https://drive.usercontent.google.com/download?id=1pUqM9W9sWRXE8bm5-gpSwaw48pmh5aP7&export=download" class="text-base font-semibold block lg:hidden text-youngcyan bg-transparent py-2 px-8 rounded-full items-center border border-youngcyan hover:bg-darkblue hover:border-primary hover:text-primary" style="font-family: JetBrains Mono, serif;">
-                                CV
-                            </a>
-                            <a href="https://drive.usercontent.google.com/download?id=1pUqM9W9sWRXE8bm5-gpSwaw48pmh5aP7&export=download" class="text-base font-semibold hidden lg:block text-youngcyan bg-transparent py-2 px-8 rounded-full items-center border border-youngcyan hover:bg-darkblue hover:border-primary hover:text-primary" style="font-family: JetBrains Mono, serif;">
-                                Download CV
-                            </a>
+                            <div class="cv cv--about">
+                                <button type="button" class="cv-tombol text-base font-semibold text-youngcyan bg-transparent py-2 px-8 rounded-full border border-youngcyan hover:bg-darkblue hover:border-primary hover:text-primary" aria-label="Download CV" aria-expanded="false" aria-controls="cv-about">
+                                    <span class="cv-panjang">Download </span>CV
+                                </button>
+                                <div id="cv-about" class="cv-pilihan" role="group" aria-label="CV language">
+                                    <a href="https://drive.usercontent.google.com/download?id=1tINhiaq90hYQQXSk12kiUhOdkbx0ot8v&export=download" hreflang="id" aria-label="ID - Download CV in Indonesian">ID</a>
+                                    <a href="https://drive.usercontent.google.com/download?id=1UYLeMVqT6JqiHbuIa3hIAj0L33m6HG80&export=download" hreflang="en" aria-label="EN - Download CV in English">EN</a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -657,10 +666,16 @@
                     <a href="#home" class="cp-logo ft-logo" aria-label="NAW - Back to top"><span class="cp-logo__badan" data-text="[NAW]"><span class="cp-logo__kurung">[</span><span class="cp-logo__inti" data-text="NAW">NAW</span><span class="cp-logo__kurung">]</span></span></a>
                     <p class="ft-peran">Software Engineer <span>| Backend Developer</span></p>
                     <p class="ft-status"><i aria-hidden="true"></i>Open to software engineering opportunities</p>
-                    <a href="https://drive.usercontent.google.com/download?id=1pUqM9W9sWRXE8bm5-gpSwaw48pmh5aP7&export=download" class="ft-cv">
-                        Download CV
-                        <svg class="ft-cv__ikon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v7M2.75 5.5 6 8.75 9.25 5.5M2 10.75h8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-                    </a>
+                    <div class="cv cv--footer">
+                        <button type="button" class="cv-tombol ft-cv" aria-expanded="false" aria-controls="cv-footer">
+                            Download CV
+                            <svg class="ft-cv__ikon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v7M2.75 5.5 6 8.75 9.25 5.5M2 10.75h8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                        </button>
+                        <div id="cv-footer" class="cv-pilihan" role="group" aria-label="CV language">
+                            <a href="https://drive.usercontent.google.com/download?id=1tINhiaq90hYQQXSk12kiUhOdkbx0ot8v&export=download" hreflang="id" aria-label="ID - Download CV in Indonesian">ID<svg class="cv-ikon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v7M2.75 5.5 6 8.75 9.25 5.5M2 10.75h8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+                            <a href="https://drive.usercontent.google.com/download?id=1UYLeMVqT6JqiHbuIa3hIAj0L33m6HG80&export=download" hreflang="en" aria-label="EN - Download CV in English">EN<svg class="cv-ikon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v7M2.75 5.5 6 8.75 9.25 5.5M2 10.75h8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+                        </div>
+                    </div>
                 </div>
                 <nav class="ft-kolom" aria-labelledby="ft-judul-nav">
                     <h2 id="ft-judul-nav" class="ft-judul">Navigate</h2>

@@ -543,6 +543,70 @@ var DAFTAR_SERTIFIKAT = [
 })();
 
 // ============================================================
+// TOMBOL CV: PILIHAN BAHASA
+// "Download CV" terbelah jadi ID / EN di tempat yang sama, dan utuh lagi
+// setelah salah satunya dipilih, dengan Escape, ketukan di luar, atau saat
+// fokus keyboard pindah. Unduhannya sendiri tetap tautan biasa. Gayanya di
+// blok 40 src/cyberpunk.css.
+// ============================================================
+(function () {
+    // Pilihan muncul tepat di bawah kursor. Tanpa jeda ini, klik ganda pada
+    // tombolnya langsung mengunduh salah satu CV, dan klik ganda pada
+    // pilihannya langsung membuka tombolnya lagi.
+    var JEDA_KLIK_GANDA = 400;   // ms
+
+    document.querySelectorAll('.cv').forEach(function (cv) {
+        var tombol = cv.querySelector('.cv-tombol');
+        var pilihan = cv.querySelector('.cv-pilihan');
+        var diubahPada = -JEDA_KLIK_GANDA;
+
+        function terbuka() { return cv.classList.contains('is-buka'); }
+
+        // detail 0 = klik dari keyboard atau pembaca layar, bukan klik ganda.
+        function terlaluCepat(e) {
+            return e.detail > 0 && performance.now() - diubahPada < JEDA_KLIK_GANDA;
+        }
+
+        function atur(buka) {
+            var fokusDiDalam = cv.contains(document.activeElement);
+            cv.classList.toggle('is-buka', buka);
+            tombol.setAttribute('aria-expanded', buka ? 'true' : 'false');
+            diubahPada = performance.now();
+            // Yang tadinya difokus kini tersembunyi; pindahkan supaya pengguna
+            // keyboard tidak terlempar ke awal halaman.
+            if (buka) pilihan.querySelector('a').focus({ preventScroll: true });
+            else if (fokusDiDalam) tombol.focus({ preventScroll: true });
+        }
+
+        tombol.addEventListener('click', function (e) {
+            if (!terlaluCepat(e)) atur(true);
+        });
+
+        pilihan.addEventListener('click', function (e) {
+            if (!e.target.closest('a')) return;
+            if (terlaluCepat(e)) { e.preventDefault(); return; }
+            atur(false);
+        });
+
+        cv.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && terbuka()) atur(false);
+            // Enter yang ditahan jangan sampai membuka lalu langsung mengunduh.
+            if (e.key === 'Enter' && e.repeat) e.preventDefault();
+        });
+
+        cv.addEventListener('focusout', function (e) {
+            if (terbuka() && e.relatedTarget && !cv.contains(e.relatedTarget)) atur(false);
+        });
+
+        document.addEventListener('pointerdown', function (e) {
+            if (terbuka() && !cv.contains(e.target)) atur(false);
+        });
+    });
+
+    document.documentElement.classList.add('js-cv');
+})();
+
+// ============================================================
 // POSISI SCROLL SETELAH REFRESH
 // Pemulihan bawaan browser dimatikan di <head> (scrollRestoration = 'manual')
 // karena tidak bisa diandalkan di halaman ini: terukur, refresh dari section
