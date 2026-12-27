@@ -544,10 +544,10 @@ var DAFTAR_SERTIFIKAT = [
 
 // ============================================================
 // TOMBOL CV: PILIHAN BAHASA
-// "Download CV" terbelah jadi ID / EN di tempat yang sama, dan utuh lagi
-// setelah salah satunya dipilih, dengan Escape, ketukan di luar, atau saat
-// fokus keyboard pindah. Unduhannya sendiri tetap tautan biasa. Gayanya di
-// blok 40 src/cyberpunk.css.
+// "Download CV" terbelah jadi ID / EN / x di tempat yang sama, dan utuh lagi
+// setelah salah satunya dipilih, dibatalkan dengan x atau Escape, diketuk di
+// luar, atau saat fokus keyboard pindah. Unduhannya sendiri tetap tautan biasa.
+// Gaya dan transisi glitch-nya di blok 40 src/cyberpunk.css.
 // ============================================================
 (function () {
     // Pilihan muncul tepat di bawah kursor. Tanpa jeda ini, klik ganda pada
@@ -570,6 +570,9 @@ var DAFTAR_SERTIFIKAT = [
         function atur(buka) {
             var fokusDiDalam = cv.contains(document.activeElement);
             cv.classList.toggle('is-buka', buka);
+            // Hanya setelah pernah dibuka, supaya glitch menutup tidak ikut
+            // terputar saat halaman baru dimuat.
+            cv.classList.toggle('is-tutup', !buka);
             tombol.setAttribute('aria-expanded', buka ? 'true' : 'false');
             diubahPada = performance.now();
             // Yang tadinya difokus kini tersembunyi; pindahkan supaya pengguna
@@ -583,15 +586,19 @@ var DAFTAR_SERTIFIKAT = [
         });
 
         pilihan.addEventListener('click', function (e) {
-            if (!e.target.closest('a')) return;
+            if (!e.target.closest('a, .cv-batal')) return;
             if (terlaluCepat(e)) { e.preventDefault(); return; }
             atur(false);
         });
 
+        // Enter yang ditahan jangan sampai membuka lalu langsung mengunduh.
         cv.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && terbuka()) atur(false);
-            // Enter yang ditahan jangan sampai membuka lalu langsung mengunduh.
             if (e.key === 'Enter' && e.repeat) e.preventDefault();
+        });
+
+        // Di document, bukan di cv: setelah klik ganda fokusnya bisa di luar.
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && terbuka()) atur(false);
         });
 
         cv.addEventListener('focusout', function (e) {
